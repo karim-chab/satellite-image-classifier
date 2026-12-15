@@ -1,0 +1,42 @@
+GeoScene Classifier on a Mac - quick start
+===========================================
+
+You need (install once):
+  - Python 3.12  -> https://www.python.org/downloads/macos/  (run the installer)
+  - Node.js LTS  -> https://nodejs.org                        (run the installer)
+  (If either is missing, the scripts will tell you what to install.)
+
+STEP 1 - Put the model in place
+  Copy resisc45_model.keras and resisc45_model.json into the "model" folder.
+
+STEP 2 - Allow the two scripts (only the very first time)
+  a) Open the "Terminal" app (Cmd+Space, type Terminal, press Enter).
+  b) Type  cd  and a space. Do NOT press Enter yet.
+  c) Drag this geoscene-classifier folder from Finder into the Terminal window.
+  d) Press Enter.
+  e) Copy-paste this line and press Enter:
+
+       chmod +x *.command && xattr -dr com.apple.quarantine .
+
+  You can close Terminal now.
+
+  (No Terminal? Right-click start-backend.command > Open > Open.
+   On newer macOS, if it says it "cannot be opened", go to
+   System Settings > Privacy & Security, scroll down, click "Open Anyway".
+   Do the same for start-frontend.command.)
+
+STEP 3 - Start the backend
+  Double-click start-backend.command.
+  The first time it installs everything (5-10 minutes, needs internet).
+  Wait until you see:  Uvicorn running on http://127.0.0.1:8000
+  Keep this window open.
+
+STEP 4 - Start the web page
+  Double-click start-frontend.command.
+  Your browser opens http://localhost:5173 by itself.
+  Keep this window open too.
+
+Next times: just do STEP 3 and STEP 4.
+To stop: click a Terminal window and press Ctrl+C (or just close it).
+
+Works on Apple Silicon (M1/M2/M3/M4) and Intel Macs.
